@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+	<defs>
+		<linearGradient id="sleeve" x1="80" y1="0" x2="420" y2="512" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#2c2759" />
+			<stop offset=".55" stop-color="#221e47" />
+			<stop offset="1" stop-color="#171433" />
+		</linearGradient>
+		<radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(400 100) rotate(130) scale(380)" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#f6b73c" stop-opacity=".22" />
+			<stop offset="1" stop-color="#f6b73c" stop-opacity="0" />
+		</radialGradient>
+	</defs>
+	<rect width="512" height="512" rx="104" fill="url(#sleeve)" />
+	<rect width="512" height="512" rx="104" fill="url(#glow)" />
+	<circle cx="256" cy="218" r="128" fill="#171433" stroke="#f3e9d6" stroke-width="16" />
+	<g stroke="#514971" stroke-width="5">
+		<circle cx="256" cy="218" r="101" />
+		<circle cx="256" cy="218" r="81" />
+	</g>
+	<circle cx="256" cy="218" r="49" fill="#f6b73c" />
+	<circle cx="256" cy="218" r="12" fill="#171433" />
+	<path d="M152 390H360" stroke="#f3e9d6" stroke-width="10" stroke-linecap="round" />
+	<circle cx="152" cy="390" r="13" fill="#f3e9d6" />
+	<circle cx="256" cy="390" r="20" fill="#f6b73c" stroke="#221e47" stroke-width="8" />
+	<circle cx="360" cy="390" r="13" fill="#f3e9d6" />
+</svg>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+	<head>
+		<meta charset="utf-8" />
+		<script>
+			// Chrome can offer installation before Svelte has loaded. Keep the one-use event here.
+			window.songsTimelineInstall = { prompt: undefined, installed: false };
+			window.addEventListener('beforeinstallprompt', (event) => {
+				event.preventDefault();
+				window.songsTimelineInstall.prompt = event;
+				window.dispatchEvent(new Event('songs-timeline:install-change'));
+			});
+			window.addEventListener('appinstalled', () => {
+				window.songsTimelineInstall.prompt = undefined;
+				window.songsTimelineInstall.installed = true;
+				window.dispatchEvent(new Event('songs-timeline:install-change'));
+			});
+		</script>
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="color-scheme" content="dark" />
+		<meta name="theme-color" content="#171433" />
+		<meta name="mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+		<meta name="apple-mobile-web-app-title" content="yeardrop" />
+		<link rel="icon" href="%sveltekit.assets%/icons/record-timeline-v1.ico" />
+		<link rel="icon" type="image/svg+xml" href="%sveltekit.assets%/logo.svg" />
+		<link rel="apple-touch-icon" href="%sveltekit.assets%/icons/record-timeline-v1-apple.png" />
+		<link rel="manifest" href="%sveltekit.assets%/manifest.json" />
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

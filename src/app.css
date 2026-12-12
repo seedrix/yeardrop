@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+
+/*
+ * yeardrop design tokens.
+ * Deep purple surfaces, warm paper text and gold actions throughout the app.
+ */
+@theme {
+	--color-*: initial;
+	--color-ink: #171433;
+	--color-ink-2: #221e47;
+	--color-ink-3: #2c2759;
+	--color-line: #514971;
+	--color-paper: #f3e9d6;
+	--color-muted: #c2bad8;
+	--color-marigold: #f6b73c;
+	--color-marigold-bright: #ffc85a;
+	--color-on-marigold: #1a1530;
+	--color-coral: #47243c;
+	--color-on-coral: #ffc5b9;
+	--color-black: #000000;
+	--color-white: #ffffff;
+
+	--font-display: 'Big Shoulders Display Variable', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+	--font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+
+	--radius-card: 1.25rem;
+	--shadow-card: 0 24px 48px -16px rgb(0 0 0 / 0.65);
+}
+
+@layer base {
+	html {
+		color-scheme: dark;
+		background-color: var(--color-ink);
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	body {
+		min-height: 100dvh;
+		background-color: var(--color-ink);
+		color: var(--color-paper);
+		font-family: var(--font-sans);
+		font-size: 1rem;
+		line-height: 1.5;
+		-webkit-font-smoothing: antialiased;
+		overscroll-behavior-y: none;
+	}
+
+	button {
+		cursor: pointer;
+	}
+
+	button,
+	a,
+	input,
+	summary {
+		touch-action: manipulation;
+	}
+
+	input,
+	textarea,
+	select {
+		font-size: max(1rem, 1em);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-marigold);
+		outline-offset: 2px;
+	}
+
+	::selection {
+		background: var(--color-marigold);
+		color: var(--color-on-marigold);
+	}
+}
+
+@utility display {
+	font-family: var(--font-display);
+	font-weight: 800;
+	line-height: 0.92;
+	letter-spacing: 0.005em;
+}
+
+@utility safe-bottom {
+	padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+}
+
+@utility safe-top {
+	padding-top: max(env(safe-area-inset-top), 0.5rem);
+}
+
+@utility eyebrow {
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+@utility content-width {
+	width: 100%;
+	max-width: 30rem;
+	margin-inline: auto;
+}
+@utility setup-heading {
+	font-family: var(--font-display);
+	font-size: clamp(2.75rem, 11vw, 3.5rem);
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: -0.02em;
+}
+
+/* Browser fullscreen notices sit above the page and expose no visibility or duration event.
+ * Keep mobile navigation at the bottom for the whole fullscreen session, without a timer.
+ */
+@media (pointer: coarse) {
+	:root:fullscreen .app-shell {
+		--fullscreen-toolbar-height: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+		padding-bottom: var(--fullscreen-toolbar-height);
+	}
+
+	:root:fullscreen .fullscreen-toolbar {
+		position: fixed;
+		inset: auto 0 0;
+		z-index: 30;
+		width: 100%;
+		max-width: 30rem;
+		height: var(--fullscreen-toolbar-height);
+		margin-inline: auto;
+		padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+		border-top: 1px solid var(--color-line);
+		background: var(--color-ink);
+	}
+}
