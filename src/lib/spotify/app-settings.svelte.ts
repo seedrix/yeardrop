@@ -3,9 +3,12 @@
  * a user can switch to their own Spotify developer app, for example because a development-mode
  * app only admits five allowlisted users. PKCE needs no client secret, so the client ID is all
  * that is required, plus this deployment's redirect URI registered in their app.
+ *
+ * The redirect URI is `<origin>/callback` of the page itself, so one build serves every address
+ * it is deployed to (songs-timeline.web.app, yeardrop.web.app, 127.0.0.1:5173 in development).
  */
 import { browser } from '$app/environment';
-import { PUBLIC_SPOTIFY_CLIENT_ID, PUBLIC_SPOTIFY_REDIRECT_URI } from '$env/static/public';
+import { PUBLIC_SPOTIFY_CLIENT_ID } from '$env/static/public';
 
 const CLIENT_ID_KEY = 'songs-timeline.client-id';
 
@@ -36,7 +39,7 @@ export class SpotifyAppSettings {
 	}
 
 	get redirectUri() {
-		return PUBLIC_SPOTIFY_REDIRECT_URI.trim();
+		return browser ? `${window.location.origin}/callback` : '';
 	}
 
 	/** The client ID used for the next sign-in. */

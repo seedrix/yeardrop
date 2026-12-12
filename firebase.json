@@ -1,18 +1,38 @@
 {
-	"hosting": {
-		"public": "build",
-		"ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
-		"headers": [
-			{
-				"source": "/manifest.json",
-				"headers": [{ "key": "Cache-Control", "value": "no-cache" }]
-			}
-		],
-		"rewrites": [
-			{
-				"source": "**",
-				"destination": "/index.html"
-			}
-		]
-	}
+	"hosting": [
+		{
+			"site": "songs-timeline",
+			"public": "build",
+			"ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+			"headers": [
+				{
+					"source": "/manifest.json",
+					"headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+				}
+			],
+			"rewrites": [
+				{
+					"source": "**",
+					"destination": "/index.html"
+				}
+			]
+		},
+		{
+			"site": "yeardrop",
+			"public": "build",
+			"ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+			"headers": [
+				{
+					"source": "/manifest.json",
+					"headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+				}
+			],
+			"rewrites": [
+				{
+					"source": "**",
+					"destination": "/index.html"
+				}
+			]
+		}
+	]
 }

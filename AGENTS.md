@@ -12,7 +12,9 @@ for formatting. UI copy is German.
 
 The old name stays in places users or deployments depend on: the `songs-timeline.*` localStorage
 keys, the manifest `id` (installed apps), the Firebase project and the `songs-timeline.web.app`
-address. Other names we liked: songly, backtrack.
+address. The Firebase project hosts the same build on two sites, `songs-timeline.web.app` and
+`yeardrop.web.app` (`firebase.json`); the old address does not forward to the new one yet. Other
+names we liked: songly, backtrack.
 
 - `src/routes`
   - `sign-in`, `callback` — Spotify sign-in (Authorization Code with PKCE)
@@ -29,7 +31,8 @@ address. Other names we liked: songly, backtrack.
     - `cards` — turn a playlist into printable QR cards (Word export)
   - `player`, `game`, `playlist` — old addresses that redirect to the ones above
 - `src/lib/spotify` — `app-settings.svelte.ts` (which Spotify app signs in: the built-in client ID
-  from `.env`, or a user's own stored in localStorage), `auth.svelte.ts` (session, token refresh with
+  from `.env`, or a user's own stored in localStorage; the redirect URI is the page's own
+  `<origin>/callback`), `auth.svelte.ts` (session, token refresh with
   rotation; tokens remember their client ID), `api.ts`
   (`spotifyRequest` with 401 refresh-and-retry and 429 back-off, typed endpoint helpers),
   `player.svelte.ts` (one Web Playback SDK player for the whole app), `errors.ts` (user-facing messages)
@@ -72,7 +75,8 @@ scope must ask for a new sign-in instead of failing (see `FavoriteToggle.svelte`
 
 ## Commands
 
-Use `npm` (a `package-lock.json` is committed).
+Use `npm` (a `package-lock.json` is committed). The repository is public: `.env` files are not
+committed. Copy `.env.example` to `.env` and put in the client ID of your own Spotify app.
 
 - `npm run dev` — start the dev server. Spotify sign-in only redirects to `127.0.0.1:5173`, but
   YouTube refuses to embed on IP addresses: test YouTube on `localhost`
@@ -80,7 +84,7 @@ Use `npm` (a `package-lock.json` is committed).
 - `npm run build` — production build to `build/`
 - `npm run check` — type-check with svelte-check
 - `npm run lint` / `npm run format` — Prettier check / write
-- `npm run deploy` — build and deploy to Firebase Hosting
+- `npm run deploy` — build and deploy to Firebase Hosting (both sites)
 
 ## Git workflow
 
